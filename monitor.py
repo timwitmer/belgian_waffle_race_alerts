@@ -60,6 +60,7 @@ URLS = [
 DEFAULT_KEYWORDS = [
     # signals we care about; case-insensitive
     r"register now",
+    r"hump day",
     r"registration opens",
     r"registration open",
     r"registration is open",
@@ -134,7 +135,7 @@ def detect_signals(text: str, keywords: List[str]) -> List[str]:
         if re.search(kw, lower):
             found.append(kw)
     # Heuristic boost: look for 'nc' or 'north carolina' near 'register'
-    if re.search(r"(north carolina|asheville|nc).{0,40}register|register.{0,40}(north carolina|asheville|nc)", lower):
+    if re.search(r"(north carolina|asheville|nc|sonoran).{0,40}register|register.{0,40}(north carolina|asheville|nc|sonoran)", lower):
         if "register (proximity nc)" not in found:
             found.append("register (proximity nc)")
     return found
